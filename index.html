@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lovable — The Field Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;600;700;800&family=Albert+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ============== Editorial Workshop Design System ============== */
+  /* Warm bone/oat · Big Shoulders Display + Albert Sans + Martian Mono */
+  /* Ink · Tomato Red · Steel Blue */
+  :root {
+    --bone:       #F4EFE4;
+    --bone-deep:  #E8DFC9;
+    --bone-line:  #D4C9B0;
+    --cream:      #FDFAF4;
+    --ink:        #1C1814;
+    --ink-soft:   #3E3630;
+    --ink-mute:   #7C6E64;
+    --tomato:     #D63C26;
+    --tomato-d:   #B22E1A;
+    --tomato-lt:  #F5E5E2;
+    --steel:      #3C6E96;
+    --steel-d:    #2A4F6E;
+    --steel-lt:   #E2EBF3;
+    --radius:     2px;
+    --radius-lg:  5px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Albert Sans', system-ui, sans-serif;
+    background: var(--bone);
+    color: var(--ink);
+    line-height: 1.6;
+    font-weight: 400;
+    overflow-x: hidden;
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 27px,
+        rgba(28,24,20,0.038) 27px,
+        rgba(28,24,20,0.038) 28px
+      );
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Big Shoulders Display', 'Albert Sans', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+  }
+
+  code, .mono { font-family: 'Martian Mono', 'Courier New', monospace; font-size: 0.88em; }
+
+  /* ============== Sticky Top Nav ============== */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--bone);
+    border-bottom: 2px solid var(--ink);
+    box-shadow: 0 3px 0 var(--ink);
+  }
+  .topbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 13px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand {
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-weight: 800;
+    font-size: 24px;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-heart {
+    display: inline-block;
+    width: 16px; height: 16px;
+    background: var(--tomato);
+    border: none;
+    border-radius: 0;
+    transform: rotate(45deg);
+    box-shadow: none;
+  }
+  .brand-tag {
+    font-family: 'Martian Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-mute);
+    border: 1.5px solid var(--bone-line);
+    padding: 3px 8px;
+    border-radius: 2px;
+    background: var(--cream);
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin-left: auto;
+  }
+  .tab {
+    font-family: 'Albert Sans', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 7px 13px;
+    background: transparent;
+    border: 1.5px solid var(--bone-line);
+    border-radius: var(--radius);
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: border-color 0.12s, background 0.12s, color 0.12s;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+  .tab:hover { border-color: var(--ink); color: var(--ink); background: var(--bone-deep); }
+  .tab.active {
+    background: var(--tomato);
+    color: var(--cream);
+    border-color: var(--tomato-d);
+    box-shadow: 2px 2px 0 var(--tomato-d);
+  }
+
+  /* ============== Hero ============== */
+  .hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 70px 24px 50px;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-family: 'Martian Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--tomato);
+    margin-bottom: 18px;
+    display: inline-block;
+    padding: 5px 12px;
+    background: var(--tomato-lt);
+    border: 1.5px solid var(--tomato);
+    border-radius: 2px;
+  }
+  .hero h1 {
+    font-size: clamp(52px, 8vw, 100px);
+    margin-bottom: 24px;
+    color: var(--ink);
+    font-weight: 800;
+    line-height: 1;
+  }
+  .hero h1 .accent { color: var(--tomato); position: relative; }
+  .hero h1 .accent::after {
+    content: '';
+    position: absolute;
+    bottom: 6px; left: 0; right: 0;
+    height: 10px;
+    background: var(--steel-lt);
+    z-index: -1;
+    opacity: 0.8;
+  }
+  .hero p.lede {
+    font-size: 20px;
+    color: var(--ink-soft);
+    max-width: 700px;
+    margin-bottom: 32px;
+    line-height: 1.55;
+    font-weight: 400;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .meta-chip {
+    background: var(--cream);
+    border: 1.5px solid var(--bone-line);
+    border-radius: var(--radius);
+    padding: 9px 15px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .meta-chip .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  /* ============== Sections ============== */
+  .section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 24px 80px;
+    display: none;
+  }
+  .section.active { display: block; }
+
+  .section-head {
+    margin-bottom: 36px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--bone-line);
+  }
+  .section-head h2 {
+    font-size: clamp(38px, 5.5vw, 60px);
+    margin-bottom: 10px;
+    font-weight: 800;
+  }
+  .section-head .sub {
+    font-size: 17px;
+    color: var(--ink-soft);
+    max-width: 720px;
+    line-height: 1.6;
+  }
+  .section-head .stamp {
+    display: inline-block;
+    font-family: 'Martian Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--tomato);
+    border: 1.5px solid var(--tomato);
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 12px;
+    background: var(--tomato-lt);
+  }
+
+  /* ============== Cards / Grid ============== */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); }
+
+  .card {
+    background: var(--cream);
+    border: 1.5px solid var(--bone-line);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: 3px 3px 0 var(--bone-line);
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .card:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--bone-line); }
+  .card-pink  { background: var(--tomato-lt); border-color: #D6BEB9; box-shadow: 3px 3px 0 var(--tomato); }
+  .card-blue  { background: var(--steel-lt);  border-color: #BAC9D8; box-shadow: 3px 3px 0 var(--steel); }
+  .card-yellow { background: var(--bone-deep); border-color: var(--bone-line); }
+  .card-cream  { background: var(--cream); border-color: var(--bone-line); }
+
+  .card h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-weight: 700;
+  }
+  .card p { color: var(--ink-soft); font-size: 15px; }
+  .card .badge {
+    display: inline-block;
+    font-family: 'Martian Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--bone);
+    padding: 4px 10px;
+    border-radius: 2px;
+    margin-bottom: 12px;
+  }
+  .card .badge.pink { background: var(--tomato); color: var(--cream); }
+  .card .badge.blue { background: var(--steel); color: var(--cream); }
+
+  /* ============== Sub-tabs ============== */
+  .subtabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 28px;
+    padding: 5px;
+    background: var(--bone-deep);
+    border: 1.5px solid var(--bone-line);
+    border-radius: var(--radius-lg);
+  }
+  .subtab {
+    font-family: 'Albert Sans', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 7px 13px;
+    background: transparent;
+    border: 1.5px solid transparent;
+    border-radius: var(--radius);
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.12s;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .subtab:hover { background: var(--bone); color: var(--ink); }
+  .subtab.active {
+    background: var(--tomato);
+    color: var(--cream);
+    border-color: var(--tomato-d);
+  }
+  .subpanel { display: none; }
+  .subpanel.active { display: block; animation: fadeIn 0.22s; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ============== Callouts ============== */
+  .callout {
+    background: var(--steel-lt);
+    border-left: 5px solid var(--steel);
+    border-top: 1px solid #BAC9D8;
+    border-right: 1px solid #BAC9D8;
+    border-bottom: 1px solid #BAC9D8;
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin: 20px 0;
+  }
+  .callout.warn { border-left-color: var(--tomato); background: var(--tomato-lt); border-color: #D6BEB9; border-left-color: var(--tomato); }
+  .callout.tip  { border-left-color: var(--steel-d); background: var(--steel-lt); border-color: #BAC9D8; border-left-color: var(--steel-d); }
+  .callout.note { border-left-color: var(--bone-line); background: var(--bone-deep); border-color: var(--bone-line); }
+  .callout .label {
+    font-family: 'Martian Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 6px;
+  }
+
+  /* ============== Code blocks ============== */
+  .code-block {
+    background: #18130F;
+    color: #E8E0D4;
+    font-family: 'Martian Mono', monospace;
+    font-size: 12.5px;
+    padding: 22px 24px;
+    border-radius: var(--radius-lg);
+    overflow-x: auto;
+    line-height: 1.8;
+    border: 1.5px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--tomato-d);
+    margin: 20px 0;
+    position: relative;
+  }
+  .code-block::before {
+    content: 'PROMPT';
+    position: absolute;
+    top: -10px; left: 14px;
+    font-family: 'Martian Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    background: var(--tomato);
+    color: var(--cream);
+    padding: 3px 10px;
+    border: 1px solid var(--tomato-d);
+    border-radius: 2px;
+  }
+  .code-block.code-tag::before { content: 'CODE'; background: var(--steel); border-color: var(--steel-d); }
+  .code-block.sql-tag::before  { content: 'SQL';  background: var(--steel-d); border-color: var(--ink); }
+  .code-block .hl-key { color: #E8855A; }
+  .code-block .hl-str { color: #9FD6A4; }
+  .code-block .hl-com { color: #7A7064; font-style: italic; }
+  .code-block .hl-fn  { color: #7EBAD6; }
+
+  pre.code-block { white-space: pre-wrap; word-wrap: break-word; }
+
+  /* ============== Accordion (A–Z build) ============== */
+  .accordion-wrap { margin-top: 8px; }
+  .az-step {
+    background: var(--cream);
+    border: 1.5px solid var(--bone-line);
+    border-radius: var(--radius-lg);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .az-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    cursor: pointer;
+    background: var(--cream);
+    transition: background 0.12s;
+    border-bottom: 1px solid transparent;
+  }
+  .az-head:hover { background: var(--bone-deep); }
+  .az-step.open .az-head { background: var(--ink); color: var(--bone); border-bottom-color: var(--ink-soft); }
+  .az-step.open .az-num { background: var(--tomato); color: var(--cream); border-color: var(--tomato-d); }
+  .az-step.open .az-arrow { transform: rotate(90deg); color: var(--bone-line); }
+
+  .az-num {
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    width: 44px; height: 44px;
+    border-radius: 3px;
+    background: var(--tomato-lt);
+    color: var(--tomato);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid var(--tomato);
+    flex-shrink: 0;
+  }
+  .az-title {
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    flex: 1;
+    letter-spacing: 0.01em;
+  }
+  .az-arrow {
+    font-size: 22px;
+    font-weight: bold;
+    transition: transform 0.2s;
+    color: var(--ink-mute);
+  }
+  .az-body {
+    display: none;
+    padding: 0 24px 22px 24px;
+    border-top: 1px solid var(--bone-line);
+    padding-top: 18px;
+    margin-top: 0;
+  }
+  .az-step.open .az-body { display: block; animation: fadeIn 0.25s; }
+
+  /* ============== Tables / Comparison ============== */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--cream);
+    border: 1.5px solid var(--bone-line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 4px 4px 0 var(--bone-line);
+    margin: 24px 0;
+    font-size: 14px;
+  }
+  .compare-table th, .compare-table td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--bone-line);
+    border-right: 1px solid var(--bone-line);
+    vertical-align: top;
+  }
+  .compare-table th {
+    background: var(--ink);
+    color: var(--bone);
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    font-size: 14px;
+    text-transform: uppercase;
+  }
+  .compare-table th:first-child { background: var(--tomato); color: var(--cream); }
+  .compare-table tr:nth-child(even) td { background: var(--bone-deep); }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table td:first-child {
+    font-weight: 600;
+    background: var(--steel-lt);
+    color: var(--ink);
+  }
+
+  /* ============== Pricing ============== */
+  .price-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+  }
+  .price-card {
+    background: var(--cream);
+    border: 1.5px solid var(--bone-line);
+    border-radius: var(--radius-lg);
+    padding: 28px 22px;
+    box-shadow: 3px 3px 0 var(--bone-line);
+    position: relative;
+  }
+  .price-card.featured {
+    background: var(--ink);
+    color: var(--bone);
+    box-shadow: 4px 4px 0 var(--tomato-d);
+    border-color: var(--ink);
+    transform: translateY(-6px);
+  }
+  .price-card.featured h3 { color: var(--bone); }
+  .price-card.featured .price-num { color: var(--tomato); }
+  .price-card .ribbon {
+    position: absolute;
+    top: -11px; right: 14px;
+    background: var(--tomato);
+    color: var(--cream);
+    font-family: 'Martian Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border: 1px solid var(--tomato-d);
+    border-radius: 2px;
+  }
+  .price-num {
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-weight: 800;
+    font-size: 48px;
+    line-height: 1;
+    margin: 14px 0 4px;
+    color: var(--ink);
+  }
+  .price-period {
+    font-size: 13px;
+    color: var(--ink-mute);
+    font-family: 'Martian Mono', monospace;
+    margin-bottom: 18px;
+  }
+  .price-card.featured .price-period { color: #8A8078; }
+  .price-features {
+    list-style: none;
+    border-top: 1px solid var(--bone-line);
+    padding-top: 16px;
+  }
+  .price-card.featured .price-features { border-top-color: var(--ink-soft); }
+  .price-features li {
+    padding: 7px 0;
+    font-size: 14px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .price-features li::before {
+    content: '✓';
+    color: var(--steel);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .price-card.featured .price-features li::before { color: var(--tomato); }
+
+  /* ============== Lists & misc ============== */
+  ul.bullets { list-style: none; padding: 0; }
+  ul.bullets li {
+    padding: 9px 0 9px 26px;
+    position: relative;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+  ul.bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 19px;
+    width: 12px; height: 2px;
+    background: var(--tomato);
+  }
+  ul.bullets li strong { color: var(--ink); }
+
+  .kv-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--bone-line);
+    font-size: 15px;
+  }
+  .kv-row:last-child { border-bottom: none; }
+  .kv-row .k {
+    font-family: 'Martian Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute);
+    padding-top: 2px;
+  }
+
+  /* ============== Diagram (the flow) ============== */
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 28px 0;
+    padding: 28px;
+    background: var(--cream);
+    border: 1.5px solid var(--bone-line);
+    border-radius: var(--radius-lg);
+    box-shadow: 4px 4px 0 var(--steel);
+  }
+  .flow-node {
+    background: var(--bone-deep);
+    border: 1.5px solid var(--bone-line);
+    padding: 12px 18px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 14px;
+    text-align: center;
+    min-width: 110px;
+  }
+  .flow-node.accent  { background: var(--tomato); color: var(--cream); border-color: var(--tomato-d); }
+  .flow-node.accent2 { background: var(--steel);  color: var(--cream); border-color: var(--steel-d); }
+  .flow-arrow { color: var(--ink-mute); font-size: 20px; font-weight: 700; }
+
+  /* ============== Footer ============== */
+  footer {
+    border-top: 1.5px solid var(--bone-line);
+    background: var(--bone-deep);
+    padding: 28px 24px;
+    margin-top: 60px;
+    text-align: center;
+    font-family: 'Martian Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: 0.06em;
+  }
+  footer span.heart {
+    display: inline-block;
+    width: 9px; height: 9px;
+    background: var(--tomato);
+    border-radius: 0;
+    transform: rotate(45deg);
+    margin: 0 5px;
+    vertical-align: middle;
+  }
+
+  /* ============== Responsive ============== */
+  @media (max-width: 700px) {
+    .topbar-inner { padding: 11px 16px; }
+    .tabs { width: 100%; justify-content: flex-start; overflow-x: auto; }
+    .hero { padding: 50px 16px 30px; }
+    .section { padding: 20px 16px 60px; }
+    .kv-row { grid-template-columns: 1fr; gap: 4px; }
+    .az-head { padding: 14px; gap: 12px; }
+    .az-num { width: 38px; height: 38px; font-size: 17px; }
+    .az-title { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP NAV ============ -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-heart"></span>
+      Lovable
+      <span class="brand-tag">Field Guide · v2026</span>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" onclick="switchTab(event,'overview')">Overview</button>
+      <button class="tab" onclick="switchTab(event,'how')">How It Works</button>
+      <button class="tab" onclick="switchTab(event,'build')">Build It A–Z</button>
+      <button class="tab" onclick="switchTab(event,'production')">Production</button>
+      <button class="tab" onclick="switchTab(event,'prompting')">Prompting</button>
+      <button class="tab" onclick="switchTab(event,'pricing')">Pricing</button>
+      <button class="tab" onclick="switchTab(event,'compare')">Compared</button>
+      <button class="tab" onclick="switchTab(event,'tips')">Tips & Gotchas</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <span class="hero-eyebrow">// A field guide for builders who don't write code (yet)</span>
+  <h1>Build apps by <span class="accent">describing them.</span></h1>
+  <p class="lede">
+    Lovable is a browser-based AI that turns plain-English prompts into real, deployable
+    React + Supabase applications. This guide walks you through what it actually is, how
+    its modes differ, what it costs, where it shines — and where it quietly bites you.
+  </p>
+  <div class="hero-meta">
+    <div class="meta-chip"><span class="dot" style="background:var(--tomato)"></span>Founded 2023 · Stockholm</div>
+    <div class="meta-chip"><span class="dot" style="background:var(--steel)"></span>Lovable 2.0 (current)</div>
+    <div class="meta-chip"><span class="dot" style="background:var(--steel-d)"></span>Free tier available</div>
+    <div class="meta-chip"><span class="dot" style="background:var(--bone-line); border:1px solid var(--ink-mute)"></span>Vibe-coding category leader</div>
+  </div>
+</section>
+
+<!-- ============ OVERVIEW ============ -->
+<section id="overview" class="section active">
+  <div class="section-head">
+    <span class="stamp">Section 01 / The big picture</span>
+    <h2>What Lovable Actually Is</h2>
+    <p class="sub">If you've heard the phrase "vibe coding," Lovable is the tool people usually mean. Think of it as a designer-developer-roommate who lives in your browser and types code while you describe ideas.</p>
+  </div>
+
+  <div class="callout note">
+    <div class="label">// Plain-English Definition</div>
+    Lovable is a web platform where you chat with an AI to build full web apps —
+    frontend, database, auth, payments, deployment — without opening a code editor.
+    The AI writes the code, you see the live preview, and you publish the result with one click.
+  </div>
+
+  <div class="grid">
+    <div class="card card-pink">
+      <span class="badge pink">// The promise</span>
+      <h3>From prompt to product</h3>
+      <p>Describe what you want ("a booking site for dog walkers"). Lovable generates a full React app, hooks it to a real Supabase database, and gives you a live URL within minutes. You iterate by chatting.</p>
+    </div>
+    <div class="card card-blue">
+      <span class="badge blue">// What it really is</span>
+      <h3>A managed React + Supabase factory</h3>
+      <p>Under the hood: a React/Vite frontend, Tailwind for styling, Supabase for database/auth/storage, GitHub for version control. Lovable hides all of it behind a chat interface — but it's real, normal code.</p>
+    </div>
+    <div class="card card-yellow">
+      <span class="badge">// Who it's for</span>
+      <h3>Non-coders shipping MVPs</h3>
+      <p>Founders, designers, PMs, and "I want to test an idea this weekend" people. Also useful for engineers who want to skip boilerplate. Less useful if you need heavy backend logic — that's Replit's territory.</p>
+    </div>
+  </div>
+
+  <h3 style="font-size:28px; margin:36px 0 16px;">The shape of a Lovable session</h3>
+  <div class="flow">
+    <div class="flow-node accent">You describe</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-node">AI plans</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-node">Writes code</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-node">Live preview</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-node accent2">You publish</div>
+  </div>
+
+  <h3 style="font-size:28px; margin:30px 0 16px;">What makes Lovable different</h3>
+  <ul class="bullets">
+    <li><strong>Real, portable code.</strong> Unlike pure no-code platforms, Lovable produces a normal React codebase. You can sync it to GitHub, hand it to a developer, or eject and host anywhere.</li>
+    <li><strong>Native Supabase integration.</strong> Adding a database is "connect Supabase" — auth, tables, and storage become available in chat. No glue code.</li>
+    <li><strong>Visual Edits.</strong> Click any element in the preview and tweak it visually — no prompt needed for small style changes.</li>
+    <li><strong>Knowledge files.</strong> A project-level brief the AI re-reads on every prompt so it stays consistent across sessions.</li>
+    <li><strong>Agent mode (2.0).</strong> The AI plans multi-step changes autonomously instead of one-step-at-a-time — Lovable's benchmarks claim 91% fewer errors than the older mode.</li>
+  </ul>
+
+  <div class="callout warn">
+    <div class="label">// The honest tradeoff</div>
+    Lovable is genuinely magical for the first 70% of a project — landing pages, dashboards,
+    CRUD apps with auth. The last 30% (complex business logic, scaling, debugging weird
+    edge cases) is where you'll need real engineering instincts. This guide will tell you
+    where that wall typically appears.
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how" class="section">
+  <div class="section-head">
+    <span class="stamp">Section 02 / Mechanics</span>
+    <h2>How Lovable Works</h2>
+    <p class="sub">Lovable 2.0 introduced a layered system: different modes for different intentions, a Knowledge file for project memory, and visual + code editing alongside chat. Here's each piece, slowly.</p>
+  </div>
+
+  <div class="subtabs">
+    <button class="subtab active" onclick="switchSub(event,'sub-chat')">Chat Mode</button>
+    <button class="subtab" onclick="switchSub(event,'sub-agent')">Agent Mode</button>
+    <button class="subtab" onclick="switchSub(event,'sub-visual')">Visual Edits</button>
+    <button class="subtab" onclick="switchSub(event,'sub-dev')">Dev Mode</button>
+    <button class="subtab" onclick="switchSub(event,'sub-knowledge')">Knowledge</button>
+    <button class="subtab" onclick="switchSub(event,'sub-integrations')">Integrations</button>
+  </div>
+
+  <div id="sub-chat" class="subpanel active">
+    <h3 style="font-size:28px; margin-bottom:14px;">Chat Mode — the thinking partner</h3>
+    <p style="font-size:16px; color:var(--ink-soft); margin-bottom:18px;">
+      Chat Mode is conversational and <strong>doesn't change your code</strong>. It's for
+      asking questions, planning features, and debugging. Use it as a sounding board before
+      you ask the agent to actually build something.
+    </p>
+    <div class="card card-cream">
+      <h3>When to use Chat Mode</h3>
+      <ul class="bullets" style="margin-top:8px;">
+        <li><strong>Before building:</strong> "Walk me through how I'd add Stripe checkout — what tables do I need?"</li>
+        <li><strong>When debugging:</strong> "Why might my login form be redirecting to the wrong page?"</li>
+        <li><strong>For planning:</strong> "Help me write a Knowledge file for a pet-sitter booking app."</li>
+      </ul>
+    </div>
+    <div class="callout note">
+      <div class="label">// Credit cost</div>
+      Every Chat Mode message = 1 credit. Don't burn credits asking trivial questions.
+      Use Chat for high-leverage planning conversations.
+    </div>
+  </div>
+
+  <div id="sub-agent" class="subpanel">
+    <h3 style="font-size:28px; margin-bottom:14px;">Agent Mode — the autonomous builder</h3>
+    <p style="font-size:16px; color:var(--ink-soft); margin-bottom:18px;">
+      Agent Mode (introduced in Lovable 2.0, currently in beta) is the modern way to build.
+      Instead of one prompt → one edit, the agent <strong>plans a sequence of changes</strong>,
+      executes them, and verifies along the way.
+    </p>
+    <div class="grid grid-2">
+      <div class="card card-pink">
+        <span class="badge pink">// Old approach</span>
+        <h3>One-shot editing</h3>
+        <p>You'd say "add a checkout flow," and Lovable would attempt a single big edit. If something broke mid-task, the whole thing might land half-built. Higher error rate, more frustration.</p>
+      </div>
+      <div class="card card-blue">
+        <span class="badge blue">// Agent mode</span>
+        <h3>Plan → act → verify</h3>
+        <p>The agent breaks the request into steps ("create products table → build checkout component → wire Stripe webhook → test"), executes each, and self-corrects. Lovable claims a 91% reduction in errors vs. the old mode.</p>
+      </div>
+    </div>
+    <div class="callout warn">
+      <div class="label">// Credit cost</div>
+      Agent Mode uses <strong>usage-based pricing</strong>. A trivial tweak might cost less
+      than 1 credit. A multi-step build (auth + tables + UI) might cost several. Watch your
+      credit meter on the first few jobs to calibrate.
+    </div>
+  </div>
+
+  <div id="sub-visual" class="subpanel">
+    <h3 style="font-size:28px; margin-bottom:14px;">Visual Edits — point, click, restyle</h3>
+    <p style="font-size:16px; color:var(--ink-soft); margin-bottom:18px;">
+      Click any element in the live preview, change padding/color/text directly via a sidebar
+      of CSS-style controls. No prompt, no credits burned for tiny styling changes.
+    </p>
+    <ul class="bullets">
+      <li><strong>Multi-element selection.</strong> Shift-click to edit multiple buttons at once.</li>
+      <li><strong>Direct property panels.</strong> Adjust spacing, typography, color with sliders/pickers — Figma-ish.</li>
+      <li><strong>Saves credits.</strong> Small tweaks that used to cost a prompt are now free clicks.</li>
+      <li><strong>Best for design polish.</strong> Use Visual Edits after the structure is right; use prompts to add features.</li>
+    </ul>
+  </div>
+
+  <div id="sub-dev" class="subpanel">
+    <h3 style="font-size:28px; margin-bottom:14px;">Dev Mode — drop into the code</h3>
+    <p style="font-size:16px; color:var(--ink-soft); margin-bottom:18px;">
+      Dev Mode opens an in-browser code editor. You can read, edit, and write code directly
+      in your project files. Handy when the AI is being imprecise about a specific line, or
+      when you want to learn what it actually generated.
+    </p>
+    <div class="callout tip">
+      <div class="label">// Use case</div>
+      Best for engineers who want to verify or tweak generated code, and for non-coders who
+      want to learn by reading. If you're going to commit to a Lovable project long-term,
+      learning a little React via Dev Mode pays off fast.
+    </div>
+  </div>
+
+  <div id="sub-knowledge" class="subpanel">
+    <h3 style="font-size:28px; margin-bottom:14px;">Knowledge — the project brain</h3>
+    <p style="font-size:16px; color:var(--ink-soft); margin-bottom:18px;">
+      The Knowledge file is a long-form project brief that <strong>gets sent with every prompt</strong>.
+      It's how Lovable remembers what your app is about, what tech stack you've picked, what
+      tone to use, and what conventions to follow.
+    </p>
+    <pre class="code-block">PROJECT: PawPort — pet-sitter booking app
+
+TECH STACK
+- React + Vite + Tailwind
+- Supabase (Postgres + Auth + Storage)
+- Stripe for payments
+
+CONVENTIONS
+- All currency in USD cents (integers, never floats)
+- Dates stored as ISO 8601 UTC
+- Auth required for any /dashboard route
+- Use shadcn/ui components where possible
+
+BRAND VOICE
+- Friendly, casual, not corporate
+- Avoid the word "platform" — say "service" or "app"
+- Pet emojis OK but sparingly</pre>
+    <div class="callout note">
+      <div class="label">// Pro tip</div>
+      In Chat Mode you can ask: <em>"Generate a Knowledge file for my project based on what
+      I've already built."</em> Lovable will summarize the existing state into a Knowledge
+      doc you can paste into the Knowledge panel.
+    </div>
+  </div>
+
+  <div id="sub-integrations" class="subpanel">
+    <h3 style="font-size:28px; margin-bottom:14px;">Integrations</h3>
+    <p style="font-size:16px; color:var(--ink-soft); margin-bottom:18px;">
+      Lovable's killer feature isn't that it generates UI — it's that it wires the UI to
+      real services with almost no friction.
+    </p>
+    <div class="grid">
+      <div class="card">
+        <span class="badge">Backend</span>
+        <h3>Supabase</h3>
+        <p>Native. One click to attach a Supabase project. Tables, auth, RLS policies, storage buckets — all manageable from chat. This is what makes Lovable production-capable instead of just a prototype tool.</p>
+      </div>
+      <div class="card">
+        <span class="badge">Version control</span>
+        <h3>GitHub</h3>
+        <p>Two-way sync to a repo on your account. Every Lovable change auto-commits to the default branch; changes you push from GitHub flow back into Lovable. Useful for engineers, dangerous if you're not careful (see Production tab).</p>
+      </div>
+      <div class="card">
+        <span class="badge">Payments</span>
+        <h3>Stripe</h3>
+        <p>Lovable can scaffold Stripe checkout flows and webhook handlers. You still need to add API keys via environment variables — never hardcode them.</p>
+      </div>
+      <div class="card">
+        <span class="badge">Hosting</span>
+        <h3>Lovable Cloud + Vercel + custom domain</h3>
+        <p>One-click publish to a Lovable subdomain. Custom domains supported on paid plans. You can also export to Vercel or Netlify for more control.</p>
+      </div>
+      <div class="card">
+        <span class="badge">Email</span>
+        <h3>Resend</h3>
+        <p>Default email provider for transactional emails (welcome, password reset, etc.). Lovable can scaffold the integration; you bring the API key.</p>
+      </div>
+      <div class="card">
+        <span class="badge">Security</span>
+        <h3>Security Scan</h3>
+        <p>Built-in scan that surfaces vulnerabilities (exposed secrets, missing RLS policies, unsanitized inputs) before you publish. Runs from the publish dialog.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BUILD A-Z ============ -->
+<section id="build" class="section">
+  <div class="section-head">
+    <span class="stamp">Section 03 / Walkthrough</span>
+    <h2>Build It A–Z: PawPort</h2>
+    <p class="sub">A full step-by-step build of a fictional project — <strong>PawPort</strong>, a pet-sitter booking app — from blank screen to deployed URL. Click each step to expand.</p>
+  </div>
+
+  <div class="callout tip">
+    <div class="label">// The project</div>
+    <strong>PawPort</strong> lets pet owners book a vetted sitter near them. Owners sign up,
+    list their pets, and book a date range. Sitters get a dashboard of bookings. Payments via Stripe.
+    We'll build the MVP in about 12 prompts.
+  </div>
+
+  <div class="accordion-wrap">
+    <div class="az-step open">
+      <div class="az-head" onclick="toggleAZ(this)">
+        <div class="az-num">A</div>
+        <div class="az-title">Sketch the idea before opening Lovable</div>
+        <div class="az-arrow">›</div>
+      </div>
+      <div class="az-body">
+        <p>Before you type a single prompt, write a one-page brief in plain English. This becomes your Knowledge file later.</p>
+        <ul class="bullets">
+          <li><strong>What is it?</strong> A booking app for pet owners and pet sitters.</li>
+          <li><strong>Who's the user?</strong> Two: owners (book) and sitters (accept).</li>
+          <li><strong>Core flows?</strong> Sign up → list pets → search sitters → book → pay.</li>
+          <li><strong>Tech bets?</strong> Supabase for everything, Stripe for payments, Resend for emails.</li>
+        </ul>
+        <p style="margin-top:12px;">Skipping this step is the single biggest reason early Lovable projects spiral. Five minutes here saves hours later.</p>
+      </div>
+    </div>
+
+    <div class="az-step">
+      <div class="az-head" onclick="toggleAZ(this)">
+        <div class="az-num">B</div>
+        <div class="az-title">Write your first prompt — the foundation</div>
+        <div class="az-arrow">›</div>
+      </div>
+      <div class="az-body">
+        <p>Open <code>lovable.dev</code>, click "New Project." Your first prompt sets the foundation. Don't ask for the moon — set the stage.</p>
+        <pre class="code-block">Create a web app called PawPort.
+
+It's a booking service connecting pet owners with vetted pet sitters.
+
+Stack: React + Vite + Tailwind. Use shadcn/ui components.
+
+For now, just build a landing page with:
+- Top nav (Logo "PawPort", links: Sitters, How it works, Sign in, Get started)
+- Hero with headline "Trusted sitters for your favorite floof"
+  and a subhead about local vetted sitters
+- A 3-column "How it works" section: Find, Book, Relax
+- A footer with logo and small print
+
+Use a warm, friendly color palette — sage green and peach accents on cream.
+Friendly serif headings, clean sans body.</pre>
+        <div class="callout note">
+          <div class="label">// Why this works</div>
+          Specific. Scoped to one screen. Tech-stack stated. Visual direction given.
+          Lovable will produce something coherent on the first try.
+        </div>
+      </div>
+    </div>
+
+    <div class="az-step">
+      <div class="az-head" onclick="toggleAZ(this)">
+        <div class="az-num">C</div>
+        <div class="az-title">Attach Supabase before adding any data</div>
+        <div class="az-arrow">›</div>
+      </div>
+      <div class="az-body">
+        <p>Click <strong>"Connect Supabase"</strong> in the sidebar. Lovable will open Supabase's OAuth flow. Authorize, pick a project (or create a new one), and Lovable will install the client library and configure environment variables automatically.</p>
+        <p>Now Lovable can read your schema and propose migrations directly from chat.</p>
+        <div class="callout warn">
+          <div class="label">// Don't skip this</div>
+          People sometimes build all their UI first, then try to bolt a database on later.
+          Connecting Supabase early lets the AI design components that already know about
+          your real tables — cleaner code, fewer rewrites.
+        </div>
+      </div>
+    </div>
+
+    <div class="az-step">
+      <div class="az-head" onclick="toggleAZ(this)">
+        <div class="az-num">D</div>
+        <div class="az-title">Define your schema in plain English</div>
+        <div class="az-arrow">›</div>
+      </div>
+      <div class="az-body">
+        <p>You don't need to know SQL — describe what you want and Lovable will write the migration.</p>
+        <pre class="code-block">Design the database schema for PawPort.
+
+Tables needed:
+- profiles (user info, extends auth.users, has a role: 'owner' or 'sitter')
+- pets (belongs to a profile, has name, species, breed, notes)
+- sitter_profiles (belongs to a profile, has bio, hourly_rate_cents, city, verified bool)
+- bookings (owner_id, sitter_id, pet_id, start_date, end_date, status, total_cents)
+- reviews (booking_id, rating 1-5, comment)
+
+Apply Row Level Security so:
+- A profile can only read/edit its own pets
+- Owners can only see their own bookings
+- Sitters can see bookings assigned to them
+- Anyone authenticated can read sitter_profiles</pre>
+        <p>Lovable will generate the SQL, show you the migration, and apply it after you confirm. You can review the SQL in Dev Mode if you want to learn what it's doing.</p>
+      </div>
+    </div>
+
+    <div class="az-step">
+      <div class="az-head" onclick="toggleAZ(this)">
+        <div class="az-num">E</div>
+        <div class="az-title">Wire up authentication</div>
+        <div class="az-arrow">›</div>
+      </div>
+      <div class="az-body">
+        <p>One prompt covers it:</p>
+        <pre class="code-block">Add Supabase Auth.
+
+Provide email/password signup and Google OAuth.
+
+After signup, ask the user to pick a role: "I'm an owner"
+or "I'm a sitter." Save the role to the profiles table.
+
+Add a Sign in page, a Sign up page, and a /dashboard route
+that requires authentication and redirects to /signin if logged out.</pre>
+        <p>Lovable scaffolds the forms, the redirects, the session handling. You should see
+          a working signup flow in the live preview within a minute.</p>
+        <div class="callout tip">
+          <div class="label">// Test it</div>
+          Sign up with a throwaway email. Check Supabase → Authentication → Users to confirm
+          the row was created. Check the profiles table for your row + role.
+        </div>
+      </div>
+    </div>
+
+    <div class="az-step">
+      <div class="az-head" onclick="toggleAZ(this)">
+        <div class="az-num">F</div>
+        <div class="az-title">Build the owner dashboard</div>
+        <div class="az-arrow">›</div>
+      </div>
+      <div class="az-body">
+        <p>One feature at a time. Don't ask for the entire dashboard in one shot.</p>
+        <pre class="code-block">On /dashboard, if the logged-in user has role 'owner':
+
+Show a "My Pets" section that lists their pets (name, species, breed).
+Add a button "Add a pet" that opens a modal with a form
+(name required, species dropdown: dog/cat/bird/other, breed optional, notes textarea).
+On submit, insert into the pets table and refresh the list.</pre>
+        <p>Once that works, build the next slice:</p>
+        <pre class="code-block">Below "My Pets" on the owner dashboard, add a section "Upcoming bookings."
+
+List bookings where owner_id = current user, ordered by start_date ascending.
+Show: pet name, sitter name, dates, status, total.
+If there are no bookings, show an empty state with a "Find a sitter" CTA.</pre>
+      </div>
+    </div>
+
+    <div class="az-step">
+      <div class="az-head" onclick="toggleAZ(this)">
+        <div class="az-num">G</div>
+        <div class="az-title">Build the sitter search & booking flow</div>
+        <div class="az-arrow">›</div>
+      </div>
+      <div class="az-body">
+        <p>The most important flow in the app — give it space.</p>
+        <pre class="code-block">Create a /sitters page accessible to authenticated owners.
+
+Show a grid of sitter cards. Each card pulls from sitter_profiles
+joined to profiles. Show: avatar, name, city, hourly_rate, short bio,
+a "Verified" badge if verified=true.
+
+Add a city filter at the top (dropdown of distinct cities from sitter_profiles).
+
+Clicking a card opens /sitters/[id] — a detail page with full bio,
+reviews (joined from reviews table), and a "Book this sitter" button.</pre>
+        <pre class="code-block">On /sitters/[id], the "Book this sitter" button opens a modal.
+
+The modal asks:
+- Which pet? (dropdown of the owner's pets)
+- Start date (date picker)
+- End date (date picker, must be after start)
+- Notes for sitter (optional textarea)
+
+On submit:
+- Calculate total: nights × hourly_rate (8h/day estimate is fine for now)
+- Insert into bookings with status='pending'
+- Show a success toast and close modal
+- Owner sees the new booking on their dashboard</pre>
+      </div>
+    </div>
+
+    <div class="az-step">
+      <div class="az-head" onclick="toggleAZ(this)">
+        <div class="az-num">H</div>
+        <div class="az-title">Build the sitter side</div>
+        <div class="az-arrow">›</div>
+      </div>
+      <div class="az-body">
+        <p>If role='sitter', the dashboard shows different content.</p>
+        <pre class="code-block">On /dashboard for users with role='sitter':
+
+Show "Incoming bookings" — list bookings where sitter_id = current user,
+status='pending', ordered by start_date.
+
+Each row has Accept and Decline buttons that update status to
+'confirmed' or 'declined'.
+
+Below, show "Confirmed bookings" — same query but status='confirmed'.
+
+Also add a "My profile" section linking to /sitter-profile where the
+sitter can edit their bio, hourly_rate, and city (insert or update
+sitter_profiles row).</pre>
+      </div>
+    </div>
+
+    <div class="az-step">
+      <div class="az-head" onclick="toggleAZ(this)">
+        <div class="az-num">I</div>
+        <div class="az-title">Add payments with Stripe</div>
+        <div class="az-arrow">›</div>
+      </div>
+      <div class="az-body">
+        <p>This is where things get real. Stripe needs API keys, webhooks, and a server endpoint.</p>
+        <pre class="code-block">Add Stripe Checkout for bookings.
+
+When an owner confirms a booking, instead of inserting directly,
+create a Stripe Checkout session for the total_cents amount.
+
+Use Stripe's test mode keys (I'll add them as env vars STRIPE_SECRET_KEY
+and STRIPE_PUBLISHABLE_KEY).
+
+On successful payment (webhook event 'checkout.session.completed'),
+insert the booking with status='pending' and the Stripe session_id.
+
+If payment fails or is abandoned, don't create the booking.
+
+Add a Supabase Edge Function to handle the webhook securely.</pre>
+        <div class="callout warn">
+          <div class="label">// Critical</div>
+          Never paste your Stripe secret key into a prompt. Add it via Supabase →
+          Edge Functions → Secrets, or via Lovable's environment variable panel. If a
+          key ever ends up in a Lovable response, rotate it immediately.
+        </div>
+      </div>
+    </div>
+
+    <div class="az-step">
+      <div class="az-head" onclick="toggleAZ(this)">
+        <div class="az-num">J</div>
+        <div class="az-title">Polish with Visual Edits</div>
+        <div class="az-arrow">›</div>
+      </div>
+      <div class="az-body">
+        <p>Now switch to Visual Edits mode. Click around your live preview, adjust spacing,
+        font weights, button colors. You can shift-click multiple cards to apply the same
+        change across all of them.</p>
+        <p>This is also where you'd add the small humanity that makes a product feel real:
+        a warm empty-state illustration, a paw-print favicon, a slightly off-center hero
+        photo. The AI tends to default to "clean SaaS" — you push it toward "PawPort."</p>
+      </div>
+    </div>
+
+    <div class="az-step">
+      <div class="az-head" onclick="toggleAZ(this)">
+        <div class="az-num">K</div>
+        <div class="az-title">Run the Security Scan</div>
+        <div class="az-arrow">›</div>
+      </div>
+      <div class="az-body">
+        <p>Open the Publish dialog. Lovable surfaces a Security Scan that checks:</p>
+        <ul class="bullets">
+          <li><strong>Exposed secrets.</strong> API keys committed to the repo.</li>
+          <li><strong>Missing RLS policies.</strong> Any Supabase table readable without auth.</li>
+          <li><strong>Unvalidated inputs.</strong> Forms that send raw user data to the database.</li>
+          <li><strong>Public buckets.</strong> Storage buckets exposed to the internet.</li>
+        </ul>
+        <p>Fix every red item before you publish. Yellow items are usually best-practice
+        suggestions — read them, decide case-by-case.</p>
+      </div>
+    </div>
+
+    <div class="az-step">
+      <div class="az-head" onclick="toggleAZ(this)">
+        <div class="az-num">L</div>
+        <div class="az-title">Publish & invite real users</div>
+        <div class="az-arrow">›</div>
+      </div>
+      <div class="az-body">
+        <p>Click Publish. Your app gets a live URL on Lovable Cloud (something like
+        <code>pawport.lovable.app</code>). On paid plans you can attach a custom domain
+        (pawport.com).</p>
+        <p>Now invite 5 real people — friends, family, the dog walker down the street — to
+        sign up and book. Watch the bookings table in Supabase fill up. Watch the Stripe
+        dashboard for the first real payment. This is the moment.</p>
+        <div class="callout tip">
+          <div class="label">// What's next</div>
+          You've shipped an MVP. The next iteration cycle: collect feedback, set up a UAT
+          branch in GitHub, build features there, merge to main when stable. See the
+          Production tab for the long-term workflow.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTION ============ -->
+<section id="production" class="section">
+  <div class="section-head">
+    <span class="stamp">Section 04 / Beyond the MVP</span>
+    <h2>Production Realities</h2>
+    <p class="sub">Lovable is wonderful for the first version. Keeping a Lovable app alive in production — with real users, real money, and real data — requires a different mindset. Here's what nobody tells you on day one.</p>
+  </div>
+
+  <div class="subtabs">
+    <button class="subtab active" onclick="switchSub(event,'p-env')">Environments</button>
+    <button class="subtab" onclick="switchSub(event,'p-sec')">Security</button>
+    <button class="subtab" onclick="switchSub(event,'p-cost')">Real Cost</button>
+    <button class="subtab" onclick="switchSub(event,'p-wall')">When You Hit the Wall</button>
+    <button class="subtab" onclick="switchSub(event,'p-team')">Team Workflows</button>
+  </div>
+
+  <div id="p-env" class="subpanel active">
+    <h3 style="font-size:28px; margin-bottom:14px;">Separate Dev from Production</h3>
+    <p style="font-size:16px; color:var(--ink-soft); margin-bottom:18px;">
+      By default, Lovable commits every change to <code>main</code> on GitHub and pushes to
+      your single Supabase instance. That's fine until real users exist. After that, one bad
+      prompt can wipe production data.
+    </p>
+    <h4 style="font-size:18px; margin:18px 0 10px;">The recommended setup</h4>
+    <ul class="bullets">
+      <li><strong>Clone Supabase.</strong> Make a second Supabase project called <code>pawport-prod</code>. Run the same migrations.</li>
+      <li><strong>Branch your repo.</strong> In GitHub, create a <code>uat</code> branch. Configure Lovable to push to <code>uat</code> instead of <code>main</code>.</li>
+      <li><strong>Pin production to main.</strong> Your live <code>pawport.com</code> deploys from <code>main</code>, which only changes via PR review.</li>
+      <li><strong>Promote intentionally.</strong> When a feature works in UAT, merge <code>uat</code> → <code>main</code>. Production updates only on that merge.</li>
+    </ul>
+    <div class="callout warn">
+      <div class="label">// Real story</div>
+      A common horror story: a founder asks Lovable to "clean up the bookings table" while
+      pointed at production. Lovable interprets that as "drop rows" and wipes paying
+      customers' bookings. RLS doesn't save you — it's an admin-context migration. The
+      environment separation above is what saves you.
+    </div>
+  </div>
+
+  <div id="p-sec" class="subpanel">
+    <h3 style="font-size:28px; margin-bottom:14px;">Security: the short list</h3>
+    <ul class="bullets">
+      <li><strong>Never hardcode API keys.</strong> If Lovable suggests pasting one into the code, refuse. Use Supabase secrets or environment variables.</li>
+      <li><strong>RLS is required, not optional.</strong> Every table that contains user data needs Row Level Security policies. Lovable will generate them — verify them.</li>
+      <li><strong>Validate inputs server-side.</strong> Frontend validation is a UX courtesy, not security. Use Supabase Edge Functions or constraints to enforce rules.</li>
+      <li><strong>Sanitize file uploads.</strong> If users upload images, restrict file size + MIME type. Don't trust the filename.</li>
+      <li><strong>Rotate keys when they leak.</strong> If a key ever appears in a chat reply, GitHub commit, or Lovable response — rotate it. Assume it's public.</li>
+      <li><strong>Run the Security Scan before every publish.</strong> It's free, it's fast, it catches the obvious stuff.</li>
+    </ul>
+    <div class="callout note">
+      <div class="label">// One more</div>
+      Enable Supabase's leaked password protection (HaveIBeenPwned check on signup).
+      One toggle, blocks a whole class of credential-stuffing attacks.
+    </div>
+  </div>
+
+  <div id="p-cost" class="subpanel">
+    <h3 style="font-size:28px; margin-bottom:14px;">What it actually costs to run</h3>
+    <p style="font-size:16px; color:var(--ink-soft); margin-bottom:18px;">
+      Lovable's <em>subscription</em> is one cost. Running the app is another.
+    </p>
+    <div class="kv-row">
+      <div class="k">Lovable Pro</div>
+      <div>$25/mo · 100 credits + 5/day bonus (~150/mo)</div>
+    </div>
+    <div class="kv-row">
+      <div class="k">Supabase Free</div>
+      <div>500MB DB, 1GB storage, 50K monthly active users. Enough for early MVPs.</div>
+    </div>
+    <div class="kv-row">
+      <div class="k">Supabase Pro</div>
+      <div>$25/mo when you outgrow free — typically around 1K+ active users.</div>
+    </div>
+    <div class="kv-row">
+      <div class="k">Stripe</div>
+      <div>2.9% + 30¢ per transaction. No monthly fee. Free in test mode.</div>
+    </div>
+    <div class="kv-row">
+      <div class="k">Custom domain</div>
+      <div>$10–15/year via Namecheap / Cloudflare. Free SSL via Lovable.</div>
+    </div>
+    <div class="kv-row">
+      <div class="k">Resend</div>
+      <div>Free up to 3K emails/month. $20/mo above that.</div>
+    </div>
+    <div class="callout tip">
+      <div class="label">// Realistic monthly cost for a small live app</div>
+      $25 (Lovable Pro) + $25 (Supabase Pro once you have users) + ~$0 (Stripe is per-transaction) =
+      <strong>about $50/month</strong> to keep a small commercial app running. Cheaper than most
+      SaaS subscriptions.
+    </div>
+  </div>
+
+  <div id="p-wall" class="subpanel">
+    <h3 style="font-size:28px; margin-bottom:14px;">When You Hit the Wall</h3>
+    <p style="font-size:16px; color:var(--ink-soft); margin-bottom:18px;">
+      Every Lovable project hits a moment where the AI starts making the same mistake on
+      every prompt, or where adding the next feature feels like pulling teeth. Common signs:
+    </p>
+    <ul class="bullets">
+      <li><strong>Same bug keeps coming back.</strong> The AI fixes it, then breaks it again two prompts later. Usually means your Knowledge file is incomplete — add a note about the invariant.</li>
+      <li><strong>Codebase has gotten "weird."</strong> Components nested seven layers deep, duplicate state in three places. Time for a refactor pass: ask Lovable to consolidate.</li>
+      <li><strong>Need something the AI can't do.</strong> Complex algorithms, native mobile, ML pipelines, real-time multiplayer. This is where you bring in a developer or move to a more code-first tool.</li>
+      <li><strong>Backend logic is non-trivial.</strong> If you need cron jobs, queues, background workers, or webhooks talking to webhooks — consider Supabase Edge Functions or moving the heavy bits to a separate backend (Cloudflare Workers, Vercel functions).</li>
+    </ul>
+    <div class="callout warn">
+      <div class="label">// The exit strategy</div>
+      Because Lovable produces real code synced to GitHub, you can hand the repo to a
+      developer at any point. The codebase is plain React + Vite + Supabase — any
+      reasonable freelancer can take it over. This is Lovable's biggest moat vs. pure
+      no-code tools: you're never locked in.
+    </div>
+  </div>
+
+  <div id="p-team" class="subpanel">
+    <h3 style="font-size:28px; margin-bottom:14px;">Team Workflows</h3>
+    <p style="font-size:16px; color:var(--ink-soft); margin-bottom:18px;">
+      Lovable 2.0 introduced multiplayer — multiple team members can work on the same project.
+      A few patterns that work:
+    </p>
+    <ul class="bullets">
+      <li><strong>One product owner, one builder.</strong> Designer writes the Knowledge file and reviews changes. Builder writes prompts. Avoids prompt collisions.</li>
+      <li><strong>Feature branches per person.</strong> Each builder works on a branch via GitHub, then opens a PR. Keeps Lovable's auto-commits scoped.</li>
+      <li><strong>Async Chat-mode planning.</strong> Use Chat Mode in pairs: one person types the brief, the other refines it. Then someone runs Agent Mode against the final brief.</li>
+      <li><strong>Business plan or higher.</strong> SSO, audit logs, opt-out of model training. Worth the upgrade once a paying team is on it.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ PROMPTING ============ -->
+<section id="prompting" class="section">
+  <div class="section-head">
+    <span class="stamp">Section 05 / Craft</span>
+    <h2>The Prompting Playbook</h2>
+    <p class="sub">Lovable's output quality is almost entirely a function of prompt quality. Vague prompts get vague apps. The official "Lovable Prompting Bible" boils down to one structure — context, scope, outcome, constraints — and a handful of habits.</p>
+  </div>
+
+  <h3 style="font-size:28px; margin:10px 0 16px;">The four-part prompt template</h3>
+  <div class="grid grid-2">
+    <div class="card card-pink">
+      <span class="badge pink">Part 1</span>
+      <h3>Context</h3>
+      <p>What already exists. "I have an OrdersTable component on /dashboard that shows past orders." Gives the AI a starting point so it doesn't reinvent your app.</p>
+    </div>
+    <div class="card card-blue">
+      <span class="badge blue">Part 2</span>
+      <h3>Scope</h3>
+      <p>Exactly which file, page, or component the change touches. "In the OrdersTable component" is scope. "In the app" is not — and will produce mess.</p>
+    </div>
+    <div class="card card-yellow">
+      <span class="badge">Part 3</span>
+      <h3>Outcome</h3>
+      <p>What the user sees or experiences after the change, not just the action. "Owners can see their last 10 orders sorted newest-first" beats "add a sort."</p>
+    </div>
+    <div class="card card-cream">
+      <span class="badge">Part 4</span>
+      <h3>Constraints</h3>
+      <p>What must not change, what to avoid, what conventions to follow. "Don't touch the column widths. Use Tailwind only. No new dependencies." Saves regressions.</p>
+    </div>
+  </div>
+
+  <h3 style="font-size:28px; margin:30px 0 16px;">A bad prompt vs. a good one</h3>
+
+  <div class="callout warn">
+    <div class="label">// ❌ Vague — produces drift</div>
+    <strong>"Add a feature for users to filter their orders."</strong>
+  </div>
+
+  <div class="callout tip">
+    <div class="label">// ✅ Specific — produces precision</div>
+    <pre class="code-block" style="margin-top:6px;">CONTEXT: On /dashboard, the OrdersTable component renders past orders
+in a table with columns date, sku, total, status.
+
+SCOPE: Modify only OrdersTable.tsx. Don't touch the data fetching
+hook or any sibling components.
+
+OUTCOME: Above the table, add a row of three filter pills:
+"All", "Pending", "Completed". Clicking a pill filters the visible
+rows by status. The default is "All". Filter state should reset
+when the user navigates away.
+
+CONSTRAINTS:
+- Use Tailwind classes only, no new dependencies
+- Match the existing button style from the Dashboard nav
+- Don't change column widths or sort behavior</pre>
+  </div>
+
+  <h3 style="font-size:28px; margin:30px 0 16px;">Habits that compound over a project</h3>
+  <ul class="bullets">
+    <li><strong>Build Lego-style.</strong> One component or section per prompt. Resist asking for whole pages in one shot.</li>
+    <li><strong>Never use lorem ipsum.</strong> Write real copy. Lovable infers tone and structure from your words — placeholders produce generic apps.</li>
+    <li><strong>Name your tables and components explicitly.</strong> "the bookings table" beats "the database."</li>
+    <li><strong>Keep the Knowledge file up to date.</strong> When you add a new pattern or convention, write it down. The AI reads Knowledge before every reply.</li>
+    <li><strong>Plan in Chat, build in Agent.</strong> Use Chat Mode to think through a feature, then paste the finalized plan into Agent Mode to execute.</li>
+    <li><strong>Read what the AI writes.</strong> Even if you can't write code, skimming Dev Mode after each big change builds intuition. After three weeks, you'll catch mistakes the AI misses.</li>
+  </ul>
+
+  <div class="callout note">
+    <div class="label">// The compounding effect</div>
+    People who treat prompting as a craft — refining their Knowledge file, structuring
+    prompts the same way every time, reading the output — ship Lovable apps 3–5× faster than
+    people who just chat. The skill is real, and it transfers to every other AI tool.
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing" class="section">
+  <div class="section-head">
+    <span class="stamp">Section 06 / Money</span>
+    <h2>Pricing & Credits (2026)</h2>
+    <p class="sub">Lovable runs on a credit system. Most prompts cost 1 credit; Agent Mode can cost more for multi-step jobs. Here are the current plans and what they actually get you.</p>
+  </div>
+
+  <div class="price-grid">
+    <div class="price-card">
+      <h3>Free</h3>
+      <div class="price-num">$0</div>
+      <div class="price-period">/ month</div>
+      <ul class="price-features">
+        <li>5 daily credits (up to ~30/mo)</li>
+        <li>Public projects only</li>
+        <li>Lovable subdomain</li>
+        <li>No credit card required</li>
+        <li>Great for trying it out</li>
+      </ul>
+    </div>
+    <div class="price-card featured">
+      <span class="ribbon">// Most builders</span>
+      <h3>Pro</h3>
+      <div class="price-num">$25</div>
+      <div class="price-period">/ month, billed monthly</div>
+      <ul class="price-features">
+        <li>100 monthly credits</li>
+        <li>+5 daily bonus credits (~150/mo total)</li>
+        <li>Private projects</li>
+        <li>Custom domains</li>
+        <li>GitHub sync</li>
+        <li>Visual Edits + Dev Mode</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <h3>Business</h3>
+      <div class="price-num">$50</div>
+      <div class="price-period">/ month</div>
+      <ul class="price-features">
+        <li>Everything in Pro</li>
+        <li>+100 extra credits</li>
+        <li>SSO + team management</li>
+        <li>Opt-out of model training</li>
+        <li>Personal project workspace</li>
+        <li>Design template library</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <h3>Enterprise</h3>
+      <div class="price-num">Custom</div>
+      <div class="price-period">contact sales</div>
+      <ul class="price-features">
+        <li>Volume credit discounts</li>
+        <li>SCIM provisioning</li>
+        <li>Audit logs</li>
+        <li>Dedicated support + onboarding</li>
+        <li>Custom contracts / DPA</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="font-size:24px; margin:30px 0 14px;">How credits actually get spent</h3>
+  <div class="kv-row"><div class="k">Chat message</div><div>1 credit (flat).</div></div>
+  <div class="kv-row"><div class="k">Visual Edit</div><div>0 credits — purely client-side styling.</div></div>
+  <div class="kv-row"><div class="k">Small Agent task</div><div>~0.3–0.8 credits (e.g., styling tweak).</div></div>
+  <div class="kv-row"><div class="k">Medium Agent task</div><div>~1–2 credits (e.g., add a form, wire to a table).</div></div>
+  <div class="kv-row"><div class="k">Large Agent task</div><div>3–6+ credits (e.g., scaffold auth + protected routes + a dashboard page).</div></div>
+  <div class="kv-row"><div class="k">Effective rate</div><div>~$0.25/credit until 1,200+ credits, where volume discounts kick in.</div></div>
+
+  <div class="callout tip">
+    <div class="label">// Real-world math</div>
+    A typical MVP (landing page + auth + a few CRUD pages + payments) takes roughly
+    <strong>40–80 credits</strong>. That fits comfortably in one Pro month. A polished v1
+    with multiple flows and iteration tends to land in the 200–400 credit range —
+    one Pro month plus some Business-tier headroom.
+  </div>
+
+  <div class="callout warn">
+    <div class="label">// Credit traps to avoid</div>
+    <strong>Asking the same question twice</strong> because you didn't read the answer
+    carefully. <strong>Using Chat Mode for tiny questions</strong> ("what color is the
+    button?") that you could check by clicking. <strong>Letting Agent Mode loop</strong>
+    on a stuck task — if it tries the same fix twice and fails, stop, switch to Chat,
+    diagnose.
+  </div>
+</section>
+
+<!-- ============ COMPARE ============ -->
+<section id="compare" class="section">
+  <div class="section-head">
+    <span class="stamp">Section 07 / Landscape</span>
+    <h2>Lovable vs. The Field</h2>
+    <p class="sub">"AI app builder" has become a crowded category. Each tool optimizes for a different shape of user. Here's how Lovable compares to the other big names in 2026.</p>
+  </div>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Dimension</th>
+        <th>Lovable</th>
+        <th>Bolt (StackBlitz)</th>
+        <th>v0 (Vercel)</th>
+        <th>Replit Agent</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Best for</td>
+        <td>Non-tech founders shipping real apps</td>
+        <td>Speed prototypes & throwaway demos</td>
+        <td>React components inside a Next.js app</td>
+        <td>Full-stack apps with backend processes</td>
+      </tr>
+      <tr>
+        <td>Output quality</td>
+        <td>Production-ready, polished, portable</td>
+        <td>Fast, less polished, prototype-grade</td>
+        <td>Beautiful UI components, design-first</td>
+        <td>Functional, less design-polished</td>
+      </tr>
+      <tr>
+        <td>Backend</td>
+        <td>Native Supabase, real DB + auth</td>
+        <td>Limited backend, frontend-leaning</td>
+        <td>No backend (UI generator)</td>
+        <td>Full backend (Python, Node, anything)</td>
+      </tr>
+      <tr>
+        <td>Code ownership</td>
+        <td>Real codebase synced to your GitHub</td>
+        <td>Stays in StackBlitz unless exported</td>
+        <td>Copy components into your own repo</td>
+        <td>Lives in Replit's environment</td>
+      </tr>
+      <tr>
+        <td>Learning curve</td>
+        <td>Low — chat-first, very approachable</td>
+        <td>Very low — instant browser preview</td>
+        <td>Low if you know React</td>
+        <td>Medium — IDE concepts (files, packages)</td>
+      </tr>
+      <tr>
+        <td>Pricing entry</td>
+        <td>$25/mo Pro (free tier exists)</td>
+        <td>Free tier, $20/mo Pro</td>
+        <td>Free + Vercel-bundled tiers</td>
+        <td>$20–25/mo Core</td>
+      </tr>
+      <tr>
+        <td>You'd pick it if…</td>
+        <td>You want a polished, real product without writing code</td>
+        <td>You need a clickable demo by Friday</td>
+        <td>You're a React dev who wants UI faster</td>
+        <td>You need real server logic / cron jobs / Python</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-size:24px; margin:30px 0 14px;">The cheat-sheet decision</h3>
+  <ul class="bullets">
+    <li><strong>"I want to ship a real product I can charge money for."</strong> → Lovable.</li>
+    <li><strong>"I want a demo to show my boss tomorrow."</strong> → Bolt.</li>
+    <li><strong>"I already have a Next.js codebase and just want components."</strong> → v0.</li>
+    <li><strong>"My app needs a Python backend, scheduled jobs, or a Discord bot."</strong> → Replit.</li>
+    <li><strong>"I'm a developer and I want maximum code control."</strong> → Cursor + Claude/GPT (different category entirely).</li>
+  </ul>
+
+  <div class="callout note">
+    <div class="label">// Stacking tools</div>
+    Many builders use multiple. Common pattern: <strong>v0 to design components</strong> →
+    paste into a <strong>Lovable</strong> project for full-app context → export the repo and
+    open it in <strong>Cursor</strong> for fine-grained code work. Each tool is good at a
+    different layer.
+  </div>
+</section>
+
+<!-- ============ TIPS & GOTCHAS ============ -->
+<section id="tips" class="section">
+  <div class="section-head">
+    <span class="stamp">Section 08 / Field Notes</span>
+    <h2>Tips & Gotchas</h2>
+    <p class="sub">A grab-bag of things you only learn by shipping a Lovable project. Some are about Lovable, some are about working with AI builders in general.</p>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card card-pink">
+      <span class="badge pink">// Habit</span>
+      <h3>Test after every prompt</h3>
+      <p>Don't queue up five prompts before checking the live preview. The AI can silently break something on prompt 2, and you won't notice until prompt 5. Test, commit, then continue.</p>
+    </div>
+    <div class="card card-blue">
+      <span class="badge blue">// Habit</span>
+      <h3>Revert early, revert often</h3>
+      <p>Lovable has a version history. If a prompt produces something worse than what you had, revert immediately and rephrase. Don't try to "patch on top" — that's how codebases turn into spaghetti.</p>
+    </div>
+    <div class="card card-yellow">
+      <span class="badge">// Habit</span>
+      <h3>Name things like a human</h3>
+      <p>"BookingCard.tsx" beats "Component23.tsx." The AI defaults to readable names if you do — and Dev Mode becomes navigable instead of mysterious.</p>
+    </div>
+    <div class="card card-cream">
+      <span class="badge">// Habit</span>
+      <h3>Keep a "decisions" doc</h3>
+      <p>A separate note (or section of Knowledge) for design decisions: "We use cents, not dollars" / "All times in UTC" / "Email is the unique identifier." The AI will follow these forever if you tell it once.</p>
+    </div>
+    <div class="card">
+      <span class="badge">// Gotcha</span>
+      <h3>The two-way GitHub sync is real</h3>
+      <p>Edit a file in GitHub, it pushes back into Lovable. This is great for engineers — and a footgun if a teammate force-pushes the wrong branch. Set up branch protection on <code>main</code>.</p>
+    </div>
+    <div class="card">
+      <span class="badge">// Gotcha</span>
+      <h3>Generated SQL can drift from intent</h3>
+      <p>If you ask for "a column for ratings," Lovable might add <code>rating int</code>. If you wanted a 1–5 scale enforced, you need to say so. Always read the migration SQL before applying.</p>
+    </div>
+    <div class="card">
+      <span class="badge">// Gotcha</span>
+      <h3>Empty states are an afterthought</h3>
+      <p>Lovable usually builds the "happy path" — the page when data exists. Explicitly prompt for empty states, loading skeletons, and error screens. Otherwise your app looks broken on first use.</p>
+    </div>
+    <div class="card">
+      <span class="badge">// Gotcha</span>
+      <h3>Don't paste secrets into chat</h3>
+      <p>Ever. API keys, passwords, Stripe tokens — none of them belong in a prompt. Use environment variables or Supabase secrets. If a key leaks into chat history, treat it as compromised and rotate.</p>
+    </div>
+    <div class="card">
+      <span class="badge">// Mindset</span>
+      <h3>Lovable is a writing tool, not a thinking tool</h3>
+      <p>It executes ideas well. It doesn't have great ideas on its own. The quality of your product still depends on your judgment about what to build and why. Don't outsource taste.</p>
+    </div>
+    <div class="card">
+      <span class="badge">// Mindset</span>
+      <h3>Show, don't describe</h3>
+      <p>If you want a specific look or feel, paste a screenshot. Lovable can take an image attachment and produce UI that matches it. Words → mediocre. Reference image → much better.</p>
+    </div>
+  </div>
+
+  <div class="callout tip">
+    <div class="label">// One last thing</div>
+    The best Lovable users we've watched share a habit: they treat each session like a
+    pairing session with a junior developer. Be specific. Be kind. Be patient. Course-correct
+    quickly. Celebrate small wins. The tool rewards the same energy that good engineering
+    management does.
+  </div>
+</section>
+
+<footer>
+  // PawPort, lovable.dev, and this guide are field notes for the curious <span class="heart"></span>
+  built as part of the AI Learning Guide series · v2026.05
+</footer>
+
+<!-- ============ JS ============ -->
+<script>
+function switchTab(e, id) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  e.currentTarget.classList.add('active');
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById(id);
+  if (target) target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function switchSub(e, id) {
+  // find this subtab group
+  const group = e.currentTarget.closest('.subtabs');
+  group.querySelectorAll('.subtab').forEach(t => t.classList.remove('active'));
+  e.currentTarget.classList.add('active');
+
+  // find the parent section to scope subpanel switching
+  const section = e.currentTarget.closest('.section');
+  section.querySelectorAll('.subpanel').forEach(p => p.classList.remove('active'));
+  const target = section.querySelector('#' + id);
+  if (target) target.classList.add('active');
+}
+
+function toggleAZ(headEl) {
+  const step = headEl.parentElement;
+  step.classList.toggle('open');
+}
+</script>
+</body>
+</html>
